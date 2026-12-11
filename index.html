@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1053 TAXI — O‘zbekiston bo‘ylab Premium Taksi va Yuk Tashish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Montserrat:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="1053 TAXI">
+        <div class="brand-badge">1053</div>
+        <div class="brand-text">TAXI <span>UZ</span></div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#hero" data-i18n="nav_home">Bosh sahifa</a>
+        <a href="#booking" data-i18n="nav_taxi">Taksi xizmatlari</a>
+        <a href="#cargo" data-i18n="nav_cargo">Yuk tashish</a>
+        <a href="#regions" data-i18n="nav_regions">Yo‘nalishlar</a>
+        <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+        <a href="#footer" data-i18n="nav_contact">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <button class="icon-btn" id="themeToggle" title="Tun/Kun rejimi" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <button class="btn-outline" id="openCabinetBtn" data-i18n="nav_cabinet">Kabinet</button>
+        <a href="#booking" class="btn-primary" data-i18n="nav_order">Buyurtma berish</a>
+
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" data-i18n="nav_home">Bosh sahifa</a>
+      <a href="#booking" data-i18n="nav_taxi">Taksi xizmatlari</a>
+      <a href="#cargo" data-i18n="nav_cargo">Yuk tashish</a>
+      <a href="#regions" data-i18n="nav_regions">Yo‘nalishlar</a>
+      <a href="#about" data-i18n="nav_about">Biz haqimizda</a>
+      <a href="#footer" data-i18n="nav_contact">Aloqa</a>
+      <div class="mobile-menu-footer">
+        <button class="btn-outline" id="mobileCabinetBtn" data-i18n="nav_cabinet">Shaxsiy kabinet</button>
+        <a href="#booking" class="btn-primary" data-i18n="nav_order">Buyurtma berish</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO CAROUSEL -->
+  <section class="hero" id="hero">
+    <div class="carousel" id="heroCarousel">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide active" style="background-image: linear-gradient(105deg, rgba(16,27,45,0.92) 35%, rgba(16,27,45,0.45) 100%), url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1600&q=80');">
+          <div class="container slide-content">
+            <span class="hero-tag">1053 CALL CENTER • 24/7</span>
+            <h1 class="italic-title" data-i18n="slide1_title">1053 TAXI — Siz istagan manzilga xavfsiz yetib boring.</h1>
+            <p data-i18n="slide1_desc">Toshkent va O‘zbekistonning barcha 12 viloyati bo‘ylab tezkor, qulay va ishonchli taksi xizmati.</p>
+            <div class="slide-btns">
+              <a href="#booking" class="btn-primary btn-lg" data-i18n="hero_cta_book">Hozir buyurtma berish</a>
+              <a href="#regions" class="btn-glass btn-lg" data-i18n="hero_cta_regions">Viloyatlar yo‘nalishi</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="background-image: linear-gradient(105deg, rgba(16,27,45,0.92) 35%, rgba(16,27,45,0.45) 100%), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80');">
+          <div class="container slide-content">
+            <span class="hero-tag">PREMIUM & COMFORT</span>
+            <h1 class="italic-title" data-i18n="slide2_title">Komfort va premium avtomobillar.</h1>
+            <p data-i18n="slide2_desc">Kundalik safarlar uchun tejamkor avtomobillardan tortib, biznes uchrashuvlar uchun flagman sedanlargacha.</p>
+            <div class="slide-btns">
+              <a href="#fleet" class="btn-primary btn-lg" data-i18n="hero_cta_fleet">Avtomobillarni ko‘rish</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="background-image: linear-gradient(105deg, rgba(16,27,45,0.92) 35%, rgba(16,27,45,0.45) 100%), url('https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&q=80');">
+          <div class="container slide-content">
+            <span class="hero-tag">UZBEKISTAN INTERCITY</span>
+            <h1 class="italic-title" data-i18n="slide3_title">O‘zbekiston bo‘ylab taksi xizmatlari.</h1>
+            <p data-i18n="slide3_desc">Samarqand, Buxoro, Farg‘ona vodiysi, Xorazm va barcha hududlarga qulay shaharlararo qatnovlar.</p>
+            <div class="slide-btns">
+              <a href="#regions" class="btn-primary btn-lg" data-i18n="hero_cta_regions">Viloyatni tanlash</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="background-image: linear-gradient(105deg, rgba(16,27,45,0.92) 35%, rgba(16,27,45,0.45) 100%), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80');">
+          <div class="container slide-content">
+            <span class="hero-tag">1053 CARGO & EXPRESS</span>
+            <h1 class="italic-title" data-i18n="slide4_title">Yuk va bagaj yetkazib berish.</h1>
+            <p data-i18n="slide4_desc">Hujjatlardan tortib uy jihozlari va katta hajmli shaharlararo yuklargacha xavfsiz yetkazamiz.</p>
+            <div class="slide-btns">
+              <a href="#cargo" class="btn-primary btn-lg" data-i18n="hero_cta_cargo">Yuk tariflari</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-slide" style="background-image: linear-gradient(105deg, rgba(16,27,45,0.92) 35%, rgba(16,27,45,0.45) 100%), url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80');">
+          <div class="container slide-content">
+            <span class="hero-tag">LOYALTY CLUB • 15% OFF</span>
+            <h1 class="italic-title" data-i18n="slide5_title">20 dan ortiq buyurtma uchun bonuslar.</h1>
+            <p data-i18n="slide5_desc">Har bir safar sizni yangi darajaga olib chiqadi: 5%, 10% va 15% doimiy chegirmalarga ega bo‘ling!</p>
+            <div class="slide-btns">
+              <a href="#loyalty" class="btn-primary btn-lg" data-i18n="hero_cta_bonus">Bonuslarni ko‘rish</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-arrow prev" id="prevSlide" aria-label="Previous">&#10094;</button>
+      <button class="carousel-arrow next" id="nextSlide" aria-label="Next">&#10095;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- BOOKING & MAP -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="booking_badge">ONLAYN BUYURTMA VA XARITA</span>
+        <h2 class="italic-title" data-i18n="booking_title">Manzilni tanlang — narxni darhol biling</h2>
+        <p data-i18n="booking_sub">Manzilni yozing yoki xarita ustiga bosib jo‘nash (A) va borish (B) nuqtalarini belgilang.</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="card booking-panel">
+          <div class="service-tabs">
+            <button type="button" class="tab-btn active" data-service-mode="taxi" data-i18n="tab_taxi">🚖 Yo‘lovchi taksi</button>
+            <button type="button" class="tab-btn" data-service-mode="cargo" data-i18n="tab_cargo">📦 Yuk va bagaj</button>
+          </div>
+
+          <form id="bookingForm" autocomplete="off">
+            <div class="form-group autocomplete-wrap">
+              <label for="pickupInput"><span class="pin-badge pin-a">A</span> <span data-i18n="label_from">Qayerdan? (Jo‘nash manzili)</span></label>
+              <div class="input-with-action">
+                <input type="text" id="pickupInput" placeholder="Masalan: Toshkent, Amir Temur xiyoboni" required />
+                <button type="button" class="mini-map-btn" id="pickAOnMap" title="Xaritadan A nuqtani belgilash">📍 A</button>
+                <button type="button" class="mini-map-btn" id="useMyLocation" title="Mening joylashuvim (GPS)">🎯</button>
+              </div>
+              <ul class="suggestions-list" id="pickupSuggestions"></ul>
+            </div>
+
+            <div class="form-group autocomplete-wrap">
+              <label for="dropoffInput"><span class="pin-badge pin-b">B</span> <span data-i18n="label_to">Qayerga? (Borish manzili)</span></label>
+              <div class="input-with-action">
+                <input type="text" id="dropoffInput" placeholder="Masalan: Samarqand, Registon maydoni" required />
+                <button type="button" class="mini-map-btn" id="pickBOnMap" title="Xaritadan B nuqtani belgilash">🏁 B</button>
+              </div>
+              <ul class="suggestions-list" id="dropoffSuggestions"></ul>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label data-i18n="label_when">Jo‘nash vaqti</label>
+                <div class="radio-pills">
+                  <label class="pill active">
+                    <input type="radio" name="timeMode" value="now" checked />
+                    <span data-i18n="time_now">Hozir</span>
+                  </label>
+                  <label class="pill">
+                    <input type="radio" name="timeMode" value="later" />
+                    <span data-i18n="time_later">Keyinroq</span>
+                  </label>
+                </div>
+              </div>
+              <div class="form-group" id="scheduleWrap" style="display:none;">
+                <label for="scheduleTime" data-i18n="label_datetime">Sana va soat</label>
+                <input type="datetime-local" id="scheduleTime" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" id="passengersGroup">
+                <label for="passengersSelect" data-i18n="label_passengers">Yo‘lovchilar soni</label>
+                <select id="passengersSelect">
+                  <option value="1">1 yo‘lovchi</option>
+                  <option value="2">2 yo‘lovchi</option>
+                  <option value="3">3 yo‘lovchi</option>
+                  <option value="4">4 yo‘lovchi</option>
+                  <option value="5+">5+ (Miniven / Guruh)</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="cargoTypeBookingGroup" style="display:none;">
+                <label for="bookingCargoType" data-i18n="label_cargo_type">Yuk xizmati turi</label>
+                <select id="bookingCargoType"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="extraServiceSelect" data-i18n="label_extras">Qo‘shimcha xizmat</label>
+                <select id="extraServiceSelect">
+                  <option value="none" data-i18n="extra_none">Qo‘shimcha xizmatsiz (0 so‘m)</option>
+                  <option value="child_seat" data-i18n="extra_child">Bolalar o‘rindig‘i (+15 000 so‘m)</option>
+                  <option value="luggage_help" data-i18n="extra_help">Yuk ortish / tushirish yordami (+25 000 so‘m)</option>
+                  <option value="ac_vip" data-i18n="extra_vip">Kuzatuv / Kutish (+20 000 so‘m)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNote" data-i18n="label_note">Qo‘shimcha izoh</label>
+              <input type="text" id="orderNote" placeholder="Podyezd, mo‘ljal yoki haydovchiga xabar..." />
+            </div>
+
+            <div class="fare-box" id="fareBox">
+              <div class="fare-metrics">
+                <div><span data-i18n="metric_dist">Masofa:</span> <strong id="distanceVal">15.0 km</strong></div>
+                <div><span data-i18n="metric_eta">Vaqt:</span> <strong id="durationVal">~28 min</strong></div>
+                <div><span data-i18n="metric_tariff">Tarif:</span> <strong id="selectedTariffName">ODDIY (ECONOMY)</strong></div>
+              </div>
+              <div class="fare-price-row">
+                <div>
+                  <div class="fare-label" data-i18n="estimated_price">Taxminiy narx (boshlang‘ich tarif)</div>
+                  <div class="fare-amount" id="totalPriceVal">45 000 so‘m</div>
+                  <div class="fare-discount-note" id="discountInfoText"></div>
+                </div>
+                <button type="submit" class="btn-primary btn-lg" id="confirmOrderBtn" data-i18n="btn_confirm">Buyurtmani tasdiqlash</button>
+              </div>
+              <p class="tariff-disclaimer" data-i18n="tariff_disclaimer">
+                * Narxlar boshlang‘ich sozlanadigan tariflar asosida hisoblanadi. Aniq marshrut yoki real vaqtli tarif ma’lumoti bo‘lmasa, bu ko‘rsatkich taxminiy hisoblanadi.
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <div class="card map-panel">
+          <div class="map-toolbar">
+            <div class="map-mode-hint" id="mapHintText">Xaritaga bosing: birinchi bosish — A, ikkinchi bosish — B nuqta</div>
+            <div class="map-toolbar-btns">
+              <button type="button" class="btn-chip" id="toggleDriverBtn" data-i18n="btn_driver_gps">🚕 Yaqin haydovchi</button>
+              <button type="button" class="btn-chip" id="clearRouteBtn" data-i18n="btn_clear_map">Tozalash</button>
+            </div>
+          </div>
+          <div id="map"></div>
+          <div class="map-status-bar" id="mapStatusBar">O‘zbekiston xaritasi tayyor • Nominatim qidiruv + OSRM yo‘nalish hisobi faol</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="section" id="fleet">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="fleet_badge">AVTOMOBIL SINFLARI</span>
+        <h2 class="italic-title" data-i18n="fleet_title">Safaringizga mos avtomobilni tanlang</h2>
+        <p data-i18n="fleet_sub">Oddiy kundalik qatnovlar, uzoq safarlar va maxsus darajadagi biznes xizmatlar.</p>
+      </div>
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <!-- CARGO -->
+  <section class="section alt-bg" id="cargo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="cargo_badge">1053 YUK VA BAGAJ</span>
+        <h2 class="italic-title" data-i18n="cargo_title">8 xil yuk va bagaj tashish xizmati</h2>
+        <p data-i18n="cargo_sub">Yuk turi, og‘irligi va hajmiga qarab aniq boshlang‘ich narxni hisoblang.</p>
+      </div>
+
+      <div class="cargo-calculator-bar card">
+        <div class="cargo-calc-controls">
+          <div class="form-group">
+            <label for="cargoWeightInput" data-i18n="cargo_weight_label">Yuk og‘irligi (kg)</label>
+            <input type="number" id="cargoWeightInput" min="1" max="3000" value="25" />
+          </div>
+          <div class="form-group">
+            <label for="cargoVolumeSelect" data-i18n="cargo_volume_label">Yuk hajmi</label>
+            <select id="cargoVolumeSelect">
+              <option value="small" data-i18n="vol_small">Kichik (sumka / quti — 1.0x)</option>
+              <option value="medium" data-i18n="vol_medium">O‘rta (bagaj / jihoz — 1.35x)</option>
+              <option value="large" data-i18n="vol_large">Katta hajmli (mebel / yuk — 1.8x)</option>
+            </select>
+          </div>
+          <div class="cargo-calc-summary">
+            <span data-i18n="cargo_calc_result">Tanlangan yuk taxminiy narxi:</span>
+            <strong id="cargoCalcPrice">65 000 so‘m</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="cargo-grid" id="cargoGrid"></div>
+    </div>
+  </section>
+
+  <!-- 12 REGIONS + TASHKENT -->
+  <section class="section" id="regions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="regions_badge">HUDUDIY QAMROV</span>
+        <h2 class="italic-title" data-i18n="regions_title">O‘zbekistonning 12 ta viloyati va Toshkent shahri</h2>
+        <p data-i18n="regions_sub">Viloyatni bosing — asosiy shaharlari, ichki yo‘nalishlari va shaharlararo buyurtma imkoniyati ochiladi.</p>
+      </div>
+
+      <div class="region-detail-card card" id="regionDetailBox"></div>
+      <div class="regions-grid" id="regionsGrid"></div>
+    </div>
+  </section>
+
+  <!-- LOYALTY & BONUS -->
+  <section class="section alt-bg" id="loyalty">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="loyalty_badge">BONUS VA CHEGIRMALAR</span>
+        <h2 class="italic-title" data-i18n="loyalty_title">20 dan ortiq buyurtma — doimiy chegirmalar</h2>
+        <p data-i18n="loyalty_sub">Buyurtmalar soni bazada saqlanadi va sahifa yangilanganda ham yo‘qolmaydi.</p>
+      </div>
+
+      <div class="loyalty-grid">
+        <div class="loyalty-tier card">
+          <div class="tier-badge">1–20</div>
+          <h3 class="italic-title" data-i18n="tier1_title">Oddiy mijoz</h3>
+          <p class="tier-discount">0% chegirma</p>
+          <p data-i18n="tier1_desc">Boshlang‘ich tariflar va 20-buyurtmaga yaqinlashish hisoblagichi.</p>
+        </div>
+        <div class="loyalty-tier card highlight-tier">
+          <div class="tier-badge gold">21–30</div>
+          <h3 class="italic-title" data-i18n="tier2_title">Faol mijoz</h3>
+          <p class="tier-discount">5% chegirma</p>
+          <p data-i18n="tier2_desc">21-buyurtmadan boshlab barcha taksi va yuk safarlariga 5% chegirma.</p>
+        </div>
+        <div class="loyalty-tier card">
+          <div class="tier-badge">31–50</div>
+          <h3 class="italic-title" data-i18n="tier3_title">Doimiy mijoz</h3>
+          <p class="tier-discount">10% chegirma</p>
+          <p data-i18n="tier3_desc">31–50 buyurtmalar oralig‘ida har bir safar uchun 10% chegirma.</p>
+        </div>
+        <div class="loyalty-tier card premium-tier">
+          <div class="tier-badge navy">51+</div>
+          <h3 class="italic-title" data-i18n="tier4_title">VIP Klub</h3>
+          <p class="tier-discount">15% chegirma</p>
+          <p data-i18n="tier4_desc">51 va undan ortiq buyurtmada maksimal 15% chegirma va ustuvor xizmat.</p>
+        </div>
+      </div>
+
+      <div class="loyalty-tracker card">
+        <div>
+          <strong id="loyaltyCurrentStatus">Sizning joriy buyurtmalaringiz: 0 ta • Daraja: Oddiy mijoz (0%)</strong>
+          <div class="progress-track">
+            <div class="progress-fill" id="loyaltyProgressBar" style="width: 0%;"></div>
+          </div>
+        </div>
+        <button class="btn-outline" id="loyaltyCabinetBtn" data-i18n="open_cabinet_btn">Kabinetda ko‘rish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & EXTRA SECTIONS -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="about_badge">KOMPANIYA VA EKOTIZIM</span>
+        <h2 class="italic-title" data-i18n="about_title">1053 TAXI haqida batafsil</h2>
+        <p data-i18n="about_sub">Xavfsizlik standartlari, haydovchilar va hamkorlar uchun imkoniyatlar, mobil ilova va javoblar.</p>
+      </div>
+
+      <div class="info-tabs" id="infoTabs">
+        <button class="info-tab active" data-tab="about_tab" data-i18n="tab_about">Biz haqimizda</button>
+        <button class="info-tab" data-tab="drivers_tab" data-i18n="tab_drivers">Haydovchilar uchun</button>
+        <button class="info-tab" data-tab="partners_tab" data-i18n="tab_partners">Hamkorlik</button>
+        <button class="info-tab" data-tab="safety_tab" data-i18n="tab_safety">Xavfsizlik</button>
+        <button class="info-tab" data-tab="app_tab" data-i18n="tab_app">Mobil ilova</button>
+      </div>
+
+      <div class="card info-content-box" id="infoTabContent"></div>
+
+      <div class="two-col-grid mt-4">
+        <div class="card">
+          <h3 class="italic-title mb-3" data-i18n="faq_title">Ko‘p beriladigan savollar (FAQ)</h3>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="italic-title mb-3" data-i18n="reviews_title">Mijozlar fikrlari</h3>
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+
+      <div class="card support-banner mt-4" id="support">
+        <div>
+          <h3 class="italic-title" data-i18n="support_title">24/7 Aloqa va qo‘llab-quvvatlash markazi</h3>
+          <p data-i18n="support_desc">Qisqa raqam: <strong>1053</strong> • Toshkent: <strong>+998 (71) 200-10-53</strong> • Email: <strong>support@1053taxi.uz</strong></p>
+        </div>
+        <button class="btn-primary" id="openSupportModalBtn" data-i18n="support_btn">Murojaat yuborish</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#hero" class="brand footer-brand">
+          <div class="brand-badge">1053</div>
+          <div class="brand-text">TAXI <span>UZ</span></div>
+        </a>
+        <p data-i18n="footer_desc">O‘zbekiston bo‘ylab tezkor taksi, shaharlararo qatnov va ishonchli yuk tashish platformasi.</p>
+        <div class="social-links">
+          <a href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_services">Xizmatlar</h4>
+        <ul>
+          <li><a href="#booking" data-i18n="nav_taxi">Taksi buyurtma</a></li>
+          <li><a href="#fleet" data-i18n="fleet_badge">Avtomobil sinflari</a></li>
+          <li><a href="#cargo" data-i18n="nav_cargo">Yuk tashish (8 xizmat)</a></li>
+          <li><a href="#loyalty" data-i18n="loyalty_badge">Bonus va chegirmalar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_regions">Viloyatlar</h4>
+        <ul class="footer-regions-list">
+          <li><a href="#regions">Toshkent sh. & vil.</a></li>
+          <li><a href="#regions">Samarqand & Buxoro</a></li>
+          <li><a href="#regions">Andijon, Farg‘ona, Namangan</a></li>
+          <li><a href="#regions">Xorazm, Navoiy, Qashqadaryo</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer_legal">Aloqa va huquqiy hujjatlar</h4>
+        <ul>
+          <li><a href="tel:1053">Tel: 1053</a></li>
+          <li><a href="mailto:info@1053taxi.uz">info@1053taxi.uz</a></li>
+          <li><a href="#about" data-i18n="privacy_policy">Maxfiylik siyosati</a></li>
+          <li><a href="#about" data-i18n="terms_of_use">Foydalanish shartlari</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span data-i18n="footer_copy">© 2026 1053 TAXI. Barcha huquqlar himoyalangan.</span>
+      <span class="backend-note" data-i18n="backend_note">Backend / Firebase & API integratsiyasiga tayyor arxitektura</span>
+    </div>
+  </footer>
+
+  <!-- PERSONAL CABINET MODAL -->
+  <div class="modal-backdrop" id="cabinetModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="italic-title" data-i18n="cabinet_title">Shaxsiy kabinet</h3>
+        <button class="modal-close" id="closeCabinetModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="cabinet-tabs">
+          <button class="cab-tab active" data-cab="profile" data-i18n="cab_profile">Profil</button>
+          <button class="cab-tab" data-cab="active_orders" data-i18n="cab_active">Faol buyurtmalar</button>
+          <button class="cab-tab" data-cab="history" data-i18n="cab_history">Tarix</button>
+          <button class="cab-tab" data-cab="bonuses" data-i18n="cab_bonuses">Bonuslar</button>
+          <button class="cab-tab" data-cab="favorites" data-i18n="cab_favs">Sevimli manzillar</button>
+        </div>
+
+        <div class="cab-panel active" id="cab-profile">
+          <form id="profileForm" class="cab-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profName" data-i18n="prof_name">Ism va familiya</label>
+                <input type="text" id="profName" required />
+              </div>
+              <div class="form-group">
+                <label for="profPhone" data-i18n="prof_phone">Telefon raqami</label>
+                <input type="tel" id="profPhone" placeholder="+998 90 123 45 67" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profLang" data-i18n="prof_lang">Afzal til</label>
+                <select id="profLang">
+                  <option value="uz">O‘zbekcha (UZ)</option>
+                  <option value="ru">Русский (RU)</option>
+                  <option value="en">English (EN)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="profPay" data-i18n="prof_pay">To‘lov usuli</label>
+                <select id="profPay">
+                  <option value="cash">Naqd pul</option>
+                  <option value="card">Uzcard / Humo / Visa</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" data-i18n="btn_save_profile">Saqlash</button>
+          </form>
+        </div>
+
+        <div class="cab-panel" id="cab-active_orders">
+          <div id="activeOrdersList" class="orders-list"></div>
+        </div>
+
+        <div class="cab-panel" id="cab-history">
+          <div id="historyOrdersList" class="orders-list"></div>
+        </div>
+
+        <div class="cab-panel" id="cab-bonuses">
+          <div id="bonusesSummaryBox" class="bonus-box"></div>
+        </div>
+
+        <div class="cab-panel" id="cab-favorites">
+          <form id="favForm" class="fav-add-row">
+            <input type="text" id="favLabelInput" placeholder="Nomi (masalan: Uy, Ofis)" required />
+            <input type="text" id="favAddressInput" placeholder="Manzil" required />
+            <button type="submit" class="btn-primary" data-i18n="btn_add_fav">Qo‘shish</button>
+          </form>
+          <div id="favoritesList" class="fav-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPORT MODAL -->
+  <div class="modal-backdrop" id="supportModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="italic-title" data-i18n="support_modal_title">Qo‘llab-quvvatlashga xabar</h3>
+        <button class="modal-close" id="closeSupportModal">&times;</button>
+      </div>
+      <form id="supportForm" class="modal-body">
+        <div class="form-group">
+          <label for="supName" data-i18n="prof_name">Ism va familiya</label>
+          <input type="text" id="supName" required />
+        </div>
+        <div class="form-group">
+          <label for="supPhone" data-i18n="prof_phone">Telefon raqami</label>
+          <input type="tel" id="supPhone" required />
+        </div>
+        <div class="form-group">
+          <label for="supMsg" data-i18n="sup_msg_label">Xabar matni</label>
+          <textarea id="supMsg" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" data-i18n="sup_send">Yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./index.js"></script>
+</body>
+</html>
